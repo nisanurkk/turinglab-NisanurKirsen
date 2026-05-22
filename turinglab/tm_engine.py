@@ -4,6 +4,9 @@ from machines.flip_machine import transitions as flip_transitions
 from machines.increment_machine import transitions as increment_transitions
 from machines.cleaner_machine import transitions as cleaner_transitions
 from machines.even_checker_machine import transitions as even_transitions
+
+
+# Turing Machine çalışmasını yöneten sınıf 
 class TuringMachine:
 
     def __init__(self, transitions):
@@ -12,12 +15,16 @@ class TuringMachine:
         self.accept_state = "q_accept"
         self.reject_state = "q_reject"
 
+        # transition kuralları 
         self.transitions = transitions
 
         self.tape = Tape("1010")
 
+
+    
     def step(self):
 
+        # mevcut sembol okunuyor 
         current_symbol = self.tape.read()
 
         print("\n--- STEP ---")
@@ -26,8 +33,10 @@ class TuringMachine:
         print("Tape: ", self.tape.tape)
 
 
+        # state ve sembole göre key değeri oluşturuluypr
         key = (self.current_state, current_symbol)
-
+ 
+        # transition kuralı kontrol ediliyor key ile 
         if key in self.transitions:
 
             new_state, write_symbol, move_direction = self.transitions[key]
@@ -59,6 +68,7 @@ class TuringMachine:
 
         step_count = 0
 
+        # makine accept veya reject değeri alana kadar devam edecek 
         while (
             step_count < max_steps
             and self.current_state != self.accept_state
@@ -71,22 +81,27 @@ class TuringMachine:
 
 
 
-
+# Turing MAchine tape yapısını temsil eden sınıf 
 class Tape: 
     
     def __init__(self, input_string="", blank_symbol="B"):
         
+        # input değişkenleri liste şeklinde tutuluyor
         self.tape = list(input_string)
-
+ 
+        # boş sembol değeri tanımlanıp tutuluyor
         self.blank_symbol = blank_symbol
         
+        # başlangıç kafa pozisyonu ilk başta 0
         self.head_position = 0
 
     def read(self):
 
+        # mevcut pozisyondaki sembol okunuyor
         return self.tape[self.head_position]
     
-
+    
+    # mevcut pozisyona yeni sembol değeri yazılıyor
     def write(self, symbol):
 
         self.tape[self.head_position] = symbol
@@ -96,12 +111,14 @@ class Tape:
 
         self.head_position += 1
 
+        # tape boyutu sonuna gelindiyse boş sembol ekleniyor
         if self.head_position >= len(self.tape):
 
             self.tape.append(self.blank_symbol) 
 
     def move_left(self):
 
+       # eğer en baştaysak sola genişleme yapıyor
        if self.head_position == 0:
            
            self.tape.insert(0, self.blank_symbol)
