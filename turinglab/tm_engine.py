@@ -80,6 +80,10 @@ class TuringMachine:
             step_count += 1
 
 
+        if step_count >= max_steps: 
+            print("Maksimunm adım sayısına ulaşıldı.")
+
+
 
 # Turing MAchine tape yapısını temsil eden sınıf 
 class Tape: 
@@ -160,6 +164,9 @@ else:
 tm = TuringMachine(transitions)
 
 tm.tape = Tape(input_string)
+
+print("Turing Machine Simulator")
+print("Secilen machine:", machine_name)
 
 print("Başlangıç: ", tm.tape.tape)
 
