@@ -1,22 +1,20 @@
+import sys
+
+from machines.flip_machine import transitions as flip_transitions
+from machines.increment_machine import transitions as increment_transitions
+from machines.cleaner_machine import transitions as cleaner_transitions
+from machines.even_checker_machine import transitions as even_transitions
 class TuringMachine:
 
-    def __init__(self):
+    def __init__(self, transitions):
 
         self.current_state = "q0"
         self.accept_state = "q_accept"
         self.reject_state = "q_reject"
 
-        self.transitions = {
+        self.transitions = transitions
 
-            ("q0", "1"): ("q1", "0", "R"),
-            ("q1", "0"): ("q0", "1", "L"),
-            ("q0", "0"): ("q0", "0", "R"),
-            ("q0", "B"): ("q_accept", "B", "R"),
-            ("q1", "1"): ("q1", "1", "R"),
-            ("q1", "B"): ("q_accept", "B", "R")
-        }
-
-        self.tape = Tape("1011")
+        self.tape = Tape("1010")
 
     def step(self):
 
@@ -113,10 +111,45 @@ class Tape:
            self.head_position -= 1
 
 
-tm = TuringMachine()
+machine_name = sys.argv[1]
+
+
+if machine_name == "flip":
+
+    transitions = flip_transitions
+    input_string = "1011"
+
+elif machine_name == "increment":
+
+    transitions = increment_transitions
+    input_string = "111"
+
+elif machine_name == "cleaner":
+
+    transitions = cleaner_transitions
+    input_string = "101001"
+
+elif machine_name == "even":
+
+    transitions = even_transitions
+    input_string = "1010"
+
+else:
+
+    print("Gecersiz machine secimi")
+    exit()
+
+
+tm = TuringMachine(transitions)
+
+tm.tape = Tape(input_string)
+
 print("Başlangıç: ", tm.tape.tape)
+
 tm.run()
+
 print("Son: ", tm.tape.tape)
+
 print("State: ", tm.current_state)
 
 
